@@ -1,0 +1,27 @@
+# Vim
+*.swp
+*.swo
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# colcon
+build/
+install/
+log/
+mcap/
+
+# Python
+*.pyc
+
+*.engine
+*.onnx
+
+*.pth
+*.tensor
+*.zip
+*.tar.gz
+
+#prettier
+node_modules/

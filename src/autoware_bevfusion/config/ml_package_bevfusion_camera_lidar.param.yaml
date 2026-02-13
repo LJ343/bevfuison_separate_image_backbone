@@ -1,0 +1,82 @@
+# /**:
+#   ros__parameters:
+#     class_names: ["CAR", "TRUCK", "BUS", "BICYCLE", "PEDESTRIAN"]
+#     voxels_num: [1, 128000, 256000] # [min, opt, max]
+#     point_cloud_range: [-122.4, -122.4, -3.0, 122.4, 122.4, 5.0] # [x_min, y_min, z_min, x_max, y_max, z_max]
+#     voxel_size: [0.17, 0.17, 0.2] # [x, y, z]
+#     num_proposals: 500
+#     out_size_factor: 8
+#     max_points_per_voxel: 10
+#     use_intensity: false
+
+#     d_bound: [1.0, 134.0, 1.4]
+#     x_bound: [-122.4, 122.4, 0.68]
+#     y_bound: [-122.4, 122.4, 0.68]
+#     z_bound: [-10.0, 10.0, 20.0]
+#     num_cameras: 6
+#     raw_image_height: 1080
+#     raw_image_width: 1440
+#     img_aug_scale_x: 0.4
+#     img_aug_scale_y: 0.4
+#     roi_height: 384
+#     roi_width: 576
+#     features_height: 48
+#     features_width: 72
+#     num_depth_features: 95
+#     image_feature_channel: 256
+/**:
+  ros__parameters:
+    class_names: ["CAR", "TRUCK", "BUS", "BICYCLE", "PEDESTRIAN"]
+    #voxels_num: [1, 128000, 256000]
+    voxels_num: [1, 68000, 200000]
+    point_cloud_range: [-54.0, -54.0, -3.0, 54.0, 54.0, 5.0]
+    # [关键修改] 根据 range=54m 推算，通常为 0.075 以保持 grid=1440
+    # 公式: (X_max - X_min) / voxel_x_size = 1440
+    voxel_size: [0.075, 0.075, 0.2]
+    # voxel_size: [0.15, 0.15, 0.2]
+    num_proposals: 500
+    out_size_factor: 8
+    use_intensity: true
+    max_points_per_voxel: 10
+    num_point_feature_size: 4
+    # [关键修改] 对应 Python 中的 view_transform -> dbound=[1.0, 60.0, 0.5]
+    d_bound: [1.0, 60.0, 0.5]
+    # [关键修改] 对应 Python 中的 view_transform -> xbound=[-54.0, 54.0, 0.3]
+    x_bound: [-54.0, 54.0, 0.3]
+    # [关键修改] 对应 Python 中的 view_transform -> ybound=[-54.0, 54.0, 0.3]
+    y_bound: [-54.0, 54.0, 0.3]
+    z_bound: [-10.0, 10.0, 20.0]
+    
+    # [关键修改] 你的 Bag 中只有 5 个相机的 ffmpeg 数据
+    num_cameras: 5
+    
+    # # 原始图像尺寸 (Bag 中解码后的尺寸，假设是 1920x1080 或 1440x1080)
+    # # 请确认你的 Bag 解码出来的实际尺寸，这里沿用你之前的 1440x1080
+    # raw_image_height: 1536
+    # raw_image_width: 1920
+    # # [关键修改] 对应 Python test_pipeline 中的 resize_lim=[0.48, 0.48]
+    # img_aug_scale_x: 0.37
+    # img_aug_scale_y: 0.37
+    
+    # # [关键修改] 对应 Python 中的 image_size = [384, 704]
+    # roi_height: 384
+    # roi_width: 704
+    # [必须修改] 告诉 BEVFusion 输入已经是小图了
+    raw_image_height: 384
+    raw_image_width: 704
+    
+    # [必须修改] 既然已经缩放到位，GPU 端不需要再缩放
+    img_aug_scale_x: 1.0 
+    img_aug_scale_y: 1.0
+    
+    # ROI 保持不变
+    roi_height: 384
+    roi_width: 704
+    
+    # [关键修改] 对应 Python 中的 feature_size = [48, 88]
+    features_height: 48
+    features_width: 88
+    
+    # [关键修改] 计算公式: (d_max - d_min) / d_step = (60 - 1) / 0.5 = 118
+    num_depth_features: 118
+    image_feature_channel: 256

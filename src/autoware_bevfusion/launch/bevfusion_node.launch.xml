@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="input/pointcloud" default="/merged/rslidar_points_unique"/>
+  <arg name="log_level" default="info"/>
+  <arg name="build_only" default="false"/>
+
+  <arg name="model_path" default="/workspace/src/autoware_bevfusion/data"/>
+
+  <arg name="config_path" default="$(find-pkg-share autoware_bevfusion)/config"/>
+  <arg name="model_name" default="bevfusion_camera_lidar"/>
+  
+  <arg name="model_param_path" default="$(var config_path)/$(var model_name).param.yaml"/>
+  <arg name="ml_package_param_path" default="$(var config_path)/ml_package_$(var model_name).param.yaml"/>
+  <arg name="class_remapper_param_path" default="$(var config_path)/detection_class_remapper.param.yaml"/>
+  <arg name="common_param_path" default="$(var config_path)/common_bevfusion.param.yaml"/>
+
+  <arg name="source_topic_img0" default="/miivii_gmsl/image0/resized"/>
+  <arg name="source_info_img0" default="/miivii_gmsl/camera_info0"/>
+
+  <arg name="source_topic_img4" default="/miivii_gmsl/image4"/>
+  <arg name="source_info_img4" default="/miivii_gmsl/camera_info4"/>
+
+  <arg name="source_topic_img5" default="/miivii_gmsl/image5"/>
+  <arg name="source_info_img5" default="/miivii_gmsl/camera_info5"/>
+
+  <arg name="source_topic_img6" default="/miivii_gmsl/image6"/>
+  <arg name="source_info_img6" default="/miivii_gmsl/camera_info6"/>
+
+  <arg name="source_topic_img7" default="/miivii_gmsl/image7"/>
+  <arg name="source_info_img7" default="/miivii_gmsl/camera_info7"/>
+
+  <node pkg="sensor_data_preprocessor" exec="image_resizer" name="image_resizer_0" output="screen">
+      <param name="use_sim_time" value="true"/>
+      <param name="input_topic" value="/miivii_gmsl/image0"/>
+      <param name="output_image_topic" value="$(var source_topic_img0)"/>
+      <param name="output_info_topic" value="/miivii_gmsl/camera_info0/resized"/>
+  </node>
+
+  <node pkg="sensor_data_preprocessor" exec="calibration_publisher" name="calibration_publisher" output="screen">
+      <param name="use_sim_time" value="true"/>
+  </node>
+
+  <node pkg="sensor_data_preprocessor" exec="point_receiver_node" name="point_receiver_node" output="screen">
+      <param name="use_sim_time" value="true"/>
+  </node>
+</launch>
